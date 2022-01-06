@@ -1,1 +1,4 @@
 /target
+/app/src/ui/node_modules
+/app/src/ui/.cache
+/app/src/ui/dist
