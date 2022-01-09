@@ -11,6 +11,7 @@
           "--manifest-path=Cargo.toml"
         ],
         "filter": {
+          "name": "app",
           "kind": "bin"
         }
       },

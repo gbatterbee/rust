@@ -1,111 +1,28 @@
-use juniper::{
-    graphql_object, EmptyMutation, EmptySubscription, FieldError, GraphQLEnum, RootNode,
-};
-use warp::{http::Response, Filter};
+use actix_web::{get, post, web, App, HttpResponse, HttpServer, Responder};
 
-#[derive(Clone, Copy, Debug)]
-struct Context;
-impl juniper::Context for Context {}
-
-#[derive(Clone, Copy, Debug, GraphQLEnum)]
-enum UserKind {
-    Admin,
-    User,
-    Guest,
+#[get("/")]
+async fn hello() -> impl Responder {
+    HttpResponse::Ok().body("Hello world!")
 }
 
-#[derive(Clone, Debug)]
-struct User {
-    id: i32,
-    something: i32,
-    kind: UserKind,
-    name: String,
+#[post("/echo")]
+async fn echo(req_body: String) -> impl Responder {
+    HttpResponse::Ok().body(req_body)
 }
 
-#[graphql_object(context = Context)]
-impl User {
-    fn id(&self) -> i32 {
-        self.id
-    }
-
-    fn kind(&self) -> UserKind {
-        self.kind
-    }
-
-    fn something(&self) -> i32 {
-        self.something
-    }
-
-    fn name(&self) -> &str {
-        &self.name
-    }
-
-    async fn friends(&self) -> Vec<User> {
-        vec![]
-    }
+async fn manual_hello() -> impl Responder {
+    HttpResponse::Ok().body("Hey there!")
 }
 
-#[derive(Clone, Copy, Debug)]
-struct Query;
-
-#[graphql_object(context = Context)]
-impl Query {
-    async fn users() -> Vec<User> {
-        vec![User {
-            id: 1,
-            something: 32,
-            kind: UserKind::Admin,
-            name: "user21".into(),
-        }]
-    }
-
-    /// Fetch a URL and return the response body text.
-    async fn request(url: String) -> Result<String, FieldError> {
-        Ok(reqwest::get(&url).await?.text().await?)
-    }
-}
-
-type Schema = RootNode<'static, Query, EmptyMutation<Context>, EmptySubscription<Context>>;
-
-fn schema() -> Schema {
-    Schema::new(
-        Query,
-        EmptyMutation::<Context>::new(),
-        EmptySubscription::<Context>::new(),
-    )
-}
-
-#[tokio::main]
-async fn main() {
-    std::env::set_var("RUST_LOG", "warp_async");
-    env_logger::init();
-
-    let log = warp::log("warp_server");
-
-    let homepage2 = warp::path("home").map(|| {
-        Response::builder()
-            .header("content-type", "text/html")
-            .body(
-                "<html><h1>juniper_warp</h1><div>visit <a href=\"/graphiql\">/graphiql</a></html>",
-            )
-    });
-
-    let ui3 = warp::path("static3").and(warp::fs::file("ui/dist/index.html"));
-
-    println!("Listening on 127.0.0.1:8080");
-
-    let state = warp::any().map(|| Context);
-    let graphql_filter = juniper_warp::make_graphql_filter(schema(), state.boxed());
-
-    warp::serve(
-        warp::get()
-            .and(warp::path("graphiql"))
-            .and(juniper_warp::graphiql_filter("/graphql", None))
-            .or(ui3)
-            .or(homepage2)
-            .or(warp::path("graphql").and(graphql_filter))
-            .with(log),
-    )
-    .run(([0, 0, 0, 0], 8080))
+#[actix_web::main]
+async fn main() -> std::io::Result<()> {
+    HttpServer::new(|| {
+        App::new()
+            .service(hello)
+            .service(echo)
+            .route("/hey", web::get().to(manual_hello))
+    })
+    .bind("0.0.0.0:8080")?
+    .run()
     .await
 }

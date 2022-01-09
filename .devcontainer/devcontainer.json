@@ -68,5 +68,6 @@
 	"features": {
 		"git": "os-provided",
 		"node": "lts"
-	}
+	},
+	"onCreateCommand": "npm install -g expo-cli"
 }
