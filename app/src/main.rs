@@ -82,13 +82,15 @@ async fn main() {
 
     let log = warp::log("warp_server");
 
-    let homepage = warp::path::end().map(|| {
+    let homepage2 = warp::path("home").map(|| {
         Response::builder()
             .header("content-type", "text/html")
             .body(
                 "<html><h1>juniper_warp</h1><div>visit <a href=\"/graphiql\">/graphiql</a></html>",
             )
     });
+
+    let ui3 = warp::path("static3").and(warp::fs::file("ui/dist/index.html"));
 
     println!("Listening on 127.0.0.1:8080");
 
@@ -99,7 +101,8 @@ async fn main() {
         warp::get()
             .and(warp::path("graphiql"))
             .and(juniper_warp::graphiql_filter("/graphql", None))
-            .or(homepage)
+            .or(ui3)
+            .or(homepage2)
             .or(warp::path("graphql").and(graphql_filter))
             .with(log),
     )
