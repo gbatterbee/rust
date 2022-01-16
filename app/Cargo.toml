@@ -5,9 +5,12 @@ authors = ["G Batterbee"]
 edition = "2018"
 
 [dependencies]
-actix-web = "3.3.3"
-async-graphql = "3.0.20"
-async-graphql-actix-web = "3.0" # If you need to integrate into actix-web
+async-graphql = "2.0.0"
+async-graphql-actix-web = "2.0.0"
+actix-web = "3.0.0"
+actix-rt = "1.1.0"
+futures = "0.3"
+slab = "0.4.2"
 
 [[bin]]
 name = "app"
