@@ -3,11 +3,13 @@ use async_graphql::http::{playground_source, GraphQLPlaygroundConfig};
 use async_graphql::{EmptyMutation, EmptySubscription, Schema};
 use async_graphql_actix_web::{Request, Response};
 
-mod model;
-use model::starwars_types::QueryRoot;
-use model::{StarWars, StarWarsSchema};
+// mod starwars_schema;
+// use starwars_schema::starwars_types::QueryRoot;
+// use starwars_schema::{StarWars, StarWarsSchema};
+mod asset_schema;
+use asset_schema::{AssetSchema, QueryRoot};
 
-async fn index(schema: web::Data<StarWarsSchema>, req: Request) -> Response {
+async fn index(schema: web::Data<AssetSchema>, req: Request) -> Response {
     schema.execute(req.into_inner()).await.into()
 }
 
@@ -21,9 +23,7 @@ async fn index_playground() -> Result<HttpResponse> {
 
 #[actix_rt::main]
 async fn main() -> std::io::Result<()> {
-    let schema = Schema::build(QueryRoot, EmptyMutation, EmptySubscription)
-        .data(StarWars::new())
-        .finish();
+    let schema = Schema::build(QueryRoot, EmptyMutation, EmptySubscription).finish();
 
     println!("Playground: http://localhost:8000");
 
