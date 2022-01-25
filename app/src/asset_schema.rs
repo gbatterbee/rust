@@ -10,13 +10,6 @@ pub struct QueryRoot;
 
 #[Object]
 impl QueryRoot {
-    // async fn assets(&self) -> Vec<&Asset> {
-    //     [Asset {
-    //         id: 1,
-    //         name: "test",
-    //     }]
-    // }
-
     async fn assets<'a>(&self) -> Result<Asset<'a>> {
         Ok(Asset {
             id: 1,

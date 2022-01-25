@@ -1,27 +1,31 @@
 use sqlx::postgres::PgPoolOptions;
-// use sqlx::mysql::MySqlPoolOptions;
-// etc.
 
-// or #[tokio::main]
-// or #[actix_web::main]
+#[derive(sqlx::FromRow)]
+struct User {
+    name: String,
+    id: i32,
+}
+
 #[tokio::main]
 async fn main() -> Result<(), sqlx::Error> {
-    // Create a connection pool
-    //  for MySQL, use MySqlPoolOptions::new()
-    //  for SQLite, use SqlitePoolOptions::new()
-    //  etc.
-
     let pool = PgPoolOptions::new()
         .max_connections(5)
         .connect("postgres://postgres:postgres@db/app")
         .await?;
 
-    let row: (i64,) = sqlx::query_as("SELECT $1")
-        .bind(150_i64)
+    let user = sqlx::query_as::<_, User>("SELECT id, name from assets")
         .fetch_one(&pool)
         .await?;
+    println!("hi stuff2");
+    println!("150 = {}", user.id);
+    println!("150 = {}", user.name);
 
-    println!("150 = {}", row.0);
+    let users = sqlx::query_as::<_, User>("SELECT id, name from assets")
+        .fetch_all(&pool)
+        .await?;
 
+    for user in users.iter() {
+        println!("{}-{}", user.id, user.name);
+    }
     Ok(())
 }
