@@ -5,12 +5,16 @@ authors = ["G Batterbee"]
 edition = "2018"
 
 [dependencies]
+actix-rt = "1.1.0"
+actix-web = "3.0.0"
 async-graphql = "2.0.0"
 async-graphql-actix-web = "2.0.0"
-actix-web = "3.0.0"
-actix-rt = "1.1.0"
 futures = "0.3"
 slab = "0.4.2"
+sqlx = { version = "0.4.2", features = [
+  "runtime-actix-native-tls",
+  "postgres",
+] }
 
 [[bin]]
 name = "app"
