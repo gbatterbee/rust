@@ -50,6 +50,18 @@ impl MutationRoot {
 
         Ok(id)
     }
+
+    async fn assets_add(&self, ctx: &Context<'_>, name: String) -> Result<i32> {
+        let pool = ctx.data::<Pool<Postgres>>().unwrap();
+
+        let id = sqlx::query_scalar::<_, i32>("insert into assets (name) values($1) RETURNING id;")
+            .bind(name)
+            .fetch_one(&*pool)
+            .await
+            .unwrap();
+
+        Ok(id)
+    }
 }
 
 pub type AssetSchema = Schema<QueryRoot, MutationRoot, EmptySubscription>;

@@ -1,2 +1,2 @@
 [workspace]
-members = ["app", "data"]
+members = ["app", "data", "graphql"]

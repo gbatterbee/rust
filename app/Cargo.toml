@@ -15,6 +15,7 @@ sqlx = { version = "0.4.2", features = [
   "runtime-actix-native-tls",
   "postgres",
 ] }
+graphql = { path = "../graphql" }
 
 [[bin]]
 name = "app"

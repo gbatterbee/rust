@@ -4,8 +4,7 @@ use async_graphql::{EmptySubscription, Schema};
 use async_graphql_actix_web::{Request, Response};
 use sqlx::{Pool, Postgres};
 
-mod asset_schema;
-use asset_schema::{AssetSchema, MutationRoot, QueryRoot};
+use graphql::{AssetSchema, MutationRoot, QueryRoot};
 
 async fn graphql(schema: web::Data<AssetSchema>, req: Request) -> Response {
     schema.execute(req.into_inner()).await.into()

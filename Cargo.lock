@@ -377,6 +377,7 @@ dependencies = [
  "async-graphql",
  "async-graphql-actix-web",
  "futures",
+ "graphql",
  "slab",
  "sqlx 0.4.2",
 ]
@@ -1239,6 +1240,15 @@ dependencies = [
  "cfg-if 1.0.0",
  "libc",
  "wasi 0.10.2+wasi-snapshot-preview1",
+]
+
+[[package]]
+name = "graphql"
+version = "0.1.0"
+dependencies = [
+ "async-graphql",
+ "futures",
+ "sqlx 0.4.2",
 ]
 
 [[package]]
