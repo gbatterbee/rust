@@ -1,4 +1,5 @@
 import React from "react";
+import { hot } from "react-hot-loader";
 
 const App = () => {
   const [count, setCount] = React.useState<number>(0);
@@ -13,7 +14,7 @@ const App = () => {
 
   return (
     <div>
-      <h2>Number: <b>{count}</b></h2>
+      <h2>Numbers: <b>{count}</b></h2>
       <br /><br />
       <button onClick={() => increment()}>Increment</button>{' '}
       <button onClick={() => decrement()}>Decrement</button>{' '}
@@ -21,4 +22,4 @@ const App = () => {
   );
 };
 
-export default App;
+export default hot(module)(App);
