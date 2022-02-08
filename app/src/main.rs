@@ -1,3 +1,4 @@
+use actix_cors::Cors;
 use actix_web::{guard, web, App, HttpResponse, HttpServer, Result};
 use async_graphql::http::{playground_source, GraphQLPlaygroundConfig};
 use async_graphql::{EmptySubscription, Schema};
@@ -14,7 +15,7 @@ async fn playground() -> Result<HttpResponse> {
     Ok(HttpResponse::Ok()
         .content_type("text/html; charset=utf-8")
         .body(playground_source(
-            GraphQLPlaygroundConfig::new("/").subscription_endpoint("/"),
+            GraphQLPlaygroundConfig::new("/api/graphql").subscription_endpoint("/"),
         )))
 }
 
@@ -28,11 +29,27 @@ async fn main() -> Result<(), std::io::Error> {
         .data(postgres_pool)
         .finish();
 
+    // let spa = web::scope("/users").service();
+
     HttpServer::new(move || {
+        let cors = Cors::default()
+            .allow_any_origin()
+            .allow_any_method()
+            .allow_any_header();
+
         App::new()
             .data(schema.clone())
-            .service(web::resource("/").guard(guard::Post()).to(graphql))
-            .service(web::resource("/").guard(guard::Get()).to(playground))
+            .wrap(cors)
+            .service(
+                web::resource("/api/graphql")
+                    .guard(guard::Post())
+                    .to(graphql),
+            )
+            .service(
+                web::resource("/playground")
+                    .guard(guard::Get())
+                    .to(playground),
+            )
     })
     .bind("0.0.0.0:8000")?
     .run()

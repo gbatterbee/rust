@@ -5,8 +5,8 @@ authors = ["G Batterbee"]
 edition = "2018"
 
 [dependencies]
-actix-rt = "1.1.0"
-actix-web = "3.0.0"
+actix-cors = "0.5.4"
+actix-web = "3.3.3"
 async-graphql = "2.0.0"
 async-graphql-actix-web = "2.0.0"
 futures = "0.3"

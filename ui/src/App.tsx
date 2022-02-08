@@ -1,23 +1,11 @@
 import React from "react";
 import { hot } from "react-hot-loader";
+import AssetList from "./components/assets/AssetList";
 
 const App = () => {
-  const [count, setCount] = React.useState<number>(0);
-
-  const increment = () => {
-    setCount((count) => count + 1);
-  }
-
-  const decrement = () => {
-    setCount((count) => count - 1);
-  }
-
   return (
     <div>
-      <h2>Numbers: <b>{count}</b></h2>
-      <br /><br />
-      <button onClick={() => increment()}>Increment</button>{' '}
-      <button onClick={() => decrement()}>Decrement</button>{' '}
+      <AssetList />
     </div>
   );
 };
