@@ -4,9 +4,7 @@ import MobileTasksPage from "./pages/tasks/mobile/MobileTasksPage";
 
 const App = () => {
   return (
-    <div>
-      <MobileTasksPage />
-    </div>
+    <MobileTasksPage />
   );
 };
 

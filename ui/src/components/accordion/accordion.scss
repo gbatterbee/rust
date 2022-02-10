@@ -1,0 +1,20 @@
+.accordion-details{
+  list-style-type: none;
+  height: 100%;
+}
+.accordion-item--header {
+  list-style-type: none;
+  height: 40px;
+  cursor: pointer;
+  background-color: aqua;
+  padding-top: 15px;
+  font-size: large;
+  text-align: center;
+  border-radius: 10px;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+main.accordion-item--content {
+  height: 100%;
+}
