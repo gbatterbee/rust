@@ -1,11 +1,11 @@
 import React from "react";
 import { hot } from "react-hot-loader";
-import AssetList from "./components/assets/AssetList";
+import MobileTasksPage from "./pages/tasks/mobile/MobileTasksPage";
 
 const App = () => {
   return (
     <div>
-      <AssetList />
+      <MobileTasksPage />
     </div>
   );
 };
