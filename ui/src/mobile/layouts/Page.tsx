@@ -10,7 +10,7 @@ export default ({ title, tabs, children }: { title: string, tabs: string[], chil
         {children}
       </main>
       <footer className='page--footer'>
-        {tabs.map(tab => <div>{`[${tab}]`}</div>)}
+        {tabs.map(tab => <div key={tab}>{`[${tab}]`}</div>)}
       </footer >
     </Stack>
   )

@@ -1,24 +1,30 @@
 import React from "react";
-import AccordionItem from "../../../components/accordion/AccordionItem";
+import { Route, Routes } from "react-router-dom";
 import Page from "../../../mobile/layouts/Page";
 import Stack from "../../../mobile/layouts/Stack";
 import "../../../styles/mobile/mobile.scss";
+import History from "./History";
+import MainMenu from "./MainMenu";
+import Pending from "./Pending";
+
+const TABS = ['assets', 'tasks', 'docs'];
+
+const RouteElement = ({ title, element }: { title: string, element: JSX.Element }) => (
+  <Page title={title} tabs={TABS} >
+    <Stack>
+      {element}
+    </Stack>
+  </Page >
+)
 
 export default () => {
   return (
-    <Page
-      title='Tasks'
-      tabs={['assets', 'tasks', 'docs']}
-    >
-      <Stack>
-        <AccordionItem title="Pending" expanded>
-          <div>hello</div>
-        </AccordionItem>
-        <AccordionItem title="History tasks" expanded>
-          <div>hello</div>
-        </AccordionItem>
-      </Stack>
-    </Page>
+    <Routes>
+      <Route path="/" element={<RouteElement title='Tasks' element={<MainMenu />} />} />
+      <Route path="/todo" element={<RouteElement title='Tasks to do' element={<Pending />} />} />
+      <Route path="/history" element={<RouteElement title='Task history' element={<History />} />} />
+      <Route path="*" element={<RouteElement title='Tasks' element={<MainMenu />} />} />
+    </Routes>
   )
 }
 

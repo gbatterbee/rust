@@ -1,6 +1,6 @@
 import React from "react";
 import { hot } from "react-hot-loader";
-import MobileTasksPage from "./pages/tasks/mobile/MobileTasksPage";
+import MobileTasksPage from "./pages/tasks/mobile/MobileTasks";
 
 const App = () => {
   return (
