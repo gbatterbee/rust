@@ -2,7 +2,9 @@ const HtmlWebpackPlugin = require('html-webpack-plugin');
 const path = require("path");
 
 module.exports = {
-  entry: "./src/index.tsx",
+  entry: [
+    "./src/index.tsx",
+  ],
   mode: "development",
   output: {
     path: path.resolve(__dirname, "dist"),
@@ -21,6 +23,11 @@ module.exports = {
         use: {
           loader: "babel-loader"
         }
+      },
+      {
+        test: /\.js$/,
+        include: /node_modules\/react-dom/,
+        use: ['react-hot-loader/webpack'],
       },
       {
         test: /\.(ts|tsx)?$/,
@@ -48,7 +55,8 @@ module.exports = {
   },
   devServer: {
     port: 3000,
-    open: true,
-    hot: true
-  },
+    open: false,
+    hot: true,
+    historyApiFallback: { index: "/", disableDotRule: true },
+  }
 }
