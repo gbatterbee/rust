@@ -1,6 +1,6 @@
 import React from "react";
 import "./page.scss";
-import Stack from "./Stack";
+import Stack, { Direction } from "./Stack";
 
 export default ({ title, tabs, children }: { title: string, tabs: string[], children: JSX.Element | JSX.Element[] }) => {
   return (
@@ -10,7 +10,9 @@ export default ({ title, tabs, children }: { title: string, tabs: string[], chil
         {children}
       </main>
       <footer className='page--footer'>
-        {tabs.map(tab => <div key={tab}>{`[${tab}]`}</div>)}
+        <Stack dir={Direction.Horizontal}>
+          {tabs.map(tab => <div key={tab}>{`[${tab}]`}</div>)}
+        </Stack>
       </footer >
     </Stack>
   )

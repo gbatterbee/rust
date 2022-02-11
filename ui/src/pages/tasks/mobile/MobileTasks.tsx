@@ -1,29 +1,21 @@
 import React from "react";
 import { Route, Routes } from "react-router-dom";
-import Page from "../../../mobile/layouts/Page";
-import Stack from "../../../mobile/layouts/Stack";
 import "../../../styles/mobile/mobile.scss";
+import AddTask from "./AddTask";
+import BaseTaskPage from "./common/BaseTaskPage";
 import History from "./History";
 import MainMenu from "./MainMenu";
 import Pending from "./Pending";
 
-const TABS = ['assets', 'tasks', 'docs'];
-
-const RouteElement = ({ title, element }: { title: string, element: JSX.Element }) => (
-  <Page title={title} tabs={TABS} >
-    <Stack>
-      {element}
-    </Stack>
-  </Page >
-)
 
 export default () => {
   return (
     <Routes>
-      <Route path="/" element={<RouteElement title='Tasks' element={<MainMenu />} />} />
-      <Route path="/todo" element={<RouteElement title='Tasks to do' element={<Pending />} />} />
-      <Route path="/history" element={<RouteElement title='Task history' element={<History />} />} />
-      <Route path="*" element={<RouteElement title='Tasks' element={<MainMenu />} />} />
+      <Route path="/" element={<BaseTaskPage title='Tasks' element={<MainMenu />} />} />
+      <Route path="/todo" element={<BaseTaskPage title='Tasks to do' element={<Pending />} />} />
+      <Route path="/history" element={<BaseTaskPage title='Task history' element={<History />} />} />
+      <Route path="/add" element={<BaseTaskPage title='Add Task' element={<AddTask />} />} />
+      <Route path="*" element={<BaseTaskPage title='Tasks' element={<MainMenu />} />} />
     </Routes>
   )
 }
