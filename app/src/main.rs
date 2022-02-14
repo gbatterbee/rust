@@ -29,8 +29,6 @@ async fn main() -> Result<(), std::io::Error> {
         .data(postgres_pool)
         .finish();
 
-    // let spa = web::scope("/users").service();
-
     HttpServer::new(move || {
         let cors = Cors::default()
             .allow_any_origin()
