@@ -1,0 +1,4 @@
+fragment assetListItem on Asset{
+  id
+  name
+}

@@ -1,4 +1,5 @@
 import React from "react";
+import TabNavigation from "../buttons/TabNavigation";
 import "./page.scss";
 import Stack, { Direction } from "./Stack";
 
@@ -11,7 +12,7 @@ export default ({ title, tabs, children }: { title: string, tabs: string[], chil
       </main>
       <footer className='page--footer'>
         <Stack dir={Direction.Horizontal}>
-          {tabs.map(tab => <div key={tab}>{`[${tab}]`}</div>)}
+          {tabs.map(tab => <TabNavigation to='/somewhere' key={tab}>{`[${tab}]`}</TabNavigation>)}
         </Stack>
       </footer >
     </Stack>

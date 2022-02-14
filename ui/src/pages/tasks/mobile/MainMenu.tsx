@@ -1,12 +1,12 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import MenuNavigation from "../../../mobile/buttons/MenuNavigation";
 import Stack from "../../../mobile/layouts/Stack";
 
 export default () => {
   return (
     <Stack>
-      <Link to="/todo">To do</Link>
-      <Link to="/history">History</Link>
-    </Stack>
+      <MenuNavigation to="/todo">To do</MenuNavigation>
+      <MenuNavigation to="/history">History</MenuNavigation>
+    </Stack >
   )
 }
