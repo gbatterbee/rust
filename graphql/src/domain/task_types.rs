@@ -3,5 +3,5 @@ use sqlx::{Pool, Postgres};
 #[derive(SimpleObject, sqlx::FromRow)]
 pub struct TaskType {
     pub id: i32,
-    pub name: string,
+    pub name: String,
 }

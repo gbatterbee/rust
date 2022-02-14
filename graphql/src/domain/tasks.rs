@@ -13,10 +13,16 @@ pub enum ProgressType {
 #[derive(SimpleObject, sqlx::FromRow)]
 pub struct Task {
     pub id: i32,
-    pub assetId: i32,
-    pub taskTypeId: i32,
-    pub requiredBy: Date,
-    pub completedOn: Option<Date>,
-    pub progressStatus: ProgressType,
+    pub asset_id: i32,
+    pub task_type_id: i32,
+    pub completed_on: Option<Date>,
+    pub cost: f32,
+}
+
+#[derive(SimpleObject, sqlx::FromRow)]
+pub struct TaskItem {
+    pub id: i32,
+    pub task_id: i32,
+    pub name: String,
     pub cost: f32,
 }

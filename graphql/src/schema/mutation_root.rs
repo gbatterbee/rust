@@ -1,11 +1,6 @@
 use async_graphql::*;
-use sqlx::{Pool, Postgres};
 
-pub struct MutationRoot;
-
-fn pool<'a>(ctx: &Context<'a>) -> &'a Pool<Postgres> {
-    ctx.data::<Pool<Postgres>>().unwrap()
-}
+use crate::schema::{pool, MutationRoot};
 
 #[Object]
 impl MutationRoot {
