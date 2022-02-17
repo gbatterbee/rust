@@ -1,0 +1,12 @@
+Alter table task_items
+ALTER COLUMN task_id
+set NOT NULL;
+Alter table task_items
+ALTER COLUMN name
+set NOT NULL;
+Alter table task_items
+ALTER COLUMN completed_on
+set NOT NULL;
+Alter table task_items
+ALTER COLUMN cost
+set NOT NULL;
