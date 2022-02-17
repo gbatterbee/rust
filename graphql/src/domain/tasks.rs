@@ -16,7 +16,7 @@ pub struct Task {
     pub asset_id: i32,
     pub task_type_id: i32,
     pub completed_on: Option<Date>,
-    pub cost: f32,
+    pub cost: Option<f32>,
 }
 
 #[derive(SimpleObject, sqlx::FromRow)]
