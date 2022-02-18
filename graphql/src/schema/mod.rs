@@ -1,10 +1,10 @@
-use async_graphql::*;
-use sqlx::{Pool, Postgres};
-pub struct QueryRoot;
-pub struct MutationRoot;
+mod assets;
 pub mod mutation_root;
 pub mod query_root;
+use async_graphql::*;
+pub struct MutationRoot;
+use query_root::AssetsQuery;
+use query_root::TasksQuery;
 
-fn pool<'a>(ctx: &Context<'a>) -> &'a Pool<Postgres> {
-    ctx.data::<Pool<Postgres>>().unwrap()
-}
+#[derive(MergedObject, Default)]
+pub struct QueryRoot(pub AssetsQuery, pub TasksQuery);

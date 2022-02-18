@@ -5,7 +5,8 @@ authors = ["G Batterbee"]
 edition = "2018"
 
 [dependencies]
-async-graphql = "2.0.0"
+async-graphql = "2.11.3"
+chrono = '0.4.19'
 futures = "0.3"
 sqlx = { version = "0.4.2", features = [
   "runtime-actix-native-tls",

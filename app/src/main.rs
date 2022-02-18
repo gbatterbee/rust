@@ -25,7 +25,7 @@ async fn main() -> Result<(), std::io::Error> {
         .await
         .unwrap();
 
-    let schema = Schema::build(QueryRoot, MutationRoot, EmptySubscription)
+    let schema = Schema::build(QueryRoot::default(), MutationRoot, EmptySubscription)
         .data(postgres_pool)
         .finish();
 
