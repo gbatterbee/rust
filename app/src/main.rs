@@ -25,9 +25,13 @@ async fn main() -> Result<(), std::io::Error> {
         .await
         .unwrap();
 
-    let schema = Schema::build(QueryRoot::default(), MutationRoot, EmptySubscription)
-        .data(postgres_pool)
-        .finish();
+    let schema = Schema::build(
+        QueryRoot::default(),
+        MutationRoot::default(),
+        EmptySubscription,
+    )
+    .data(postgres_pool)
+    .finish();
 
     HttpServer::new(move || {
         let cors = Cors::default()

@@ -1,7 +1,7 @@
 use async_graphql::*;
 mod schema;
+pub use schema::mutations::MutationRoot;
 pub use schema::queries::QueryRoot;
-pub use schema::MutationRoot;
 use sqlx::{Pool, Postgres};
 
 use async_graphql::{EmptySubscription, Schema};
