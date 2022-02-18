@@ -1,10 +1,7 @@
-mod assets;
 pub mod mutation_root;
-pub mod query_root;
-use async_graphql::*;
-pub struct MutationRoot;
-use query_root::AssetsQuery;
-use query_root::TasksQuery;
+mod types;
 
-#[derive(MergedObject, Default)]
-pub struct QueryRoot(pub AssetsQuery, pub TasksQuery);
+pub mod queries;
+
+pub use queries::QueryRoot;
+pub struct MutationRoot;
