@@ -10,8 +10,9 @@ const TABS = ['assets', 'tasks', 'docs'];
 export default ({ onSubmit, title, children }:
   { onSubmit: (e: React.FormEvent<HTMLFormElement>) => void, title: string, children: JSX.Element }) => {
   return (
-    <FormPage onSubmit={onSubmit}>
-      <Page title={title} tabs={TABS} >
+    <Page title={title} tabs={TABS} >
+      <FormPage onSubmit={onSubmit}>
+
         <Stack>
           <Stack dir={Direction.Horizontal}>
             <CancelLink to="/">Go Back</CancelLink>
@@ -19,8 +20,8 @@ export default ({ onSubmit, title, children }:
           </Stack>
           {children}
         </Stack>
-      </Page >
-    </FormPage>
+      </FormPage>
+    </Page >
 
   );
 }
