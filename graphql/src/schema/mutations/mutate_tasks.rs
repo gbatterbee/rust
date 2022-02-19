@@ -10,7 +10,7 @@ pub struct NewTask {
     pub name: String,
     pub cost: f32,
 }
-
+#[derive(InputObject)]
 pub struct NewTaskItem {
     pub asset_id: i32,
     pub name: String,
