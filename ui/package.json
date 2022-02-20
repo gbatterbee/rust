@@ -6,7 +6,6 @@
   "author": "G Batterbee <gbatterbee1@gmail.com>",
   "license": "MIT",
   "devDependencies": {
-    "@apollo/client": "^3.5.8",
     "@babel/core": "^7.17.0",
     "@babel/preset-env": "^7.16.11",
     "@babel/preset-react": "^7.16.7",
@@ -17,7 +16,6 @@
     "babel-loader": "^8.2.3",
     "css-loader": "^6.6.0",
     "dart-sass": "^1.25.0",
-    "graphql": "^16.3.0",
     "html-webpack-plugin": "^5.5.0",
     "jest": "^27.5.0",
     "sass": "^1.49.7",
@@ -36,6 +34,8 @@
     "test": "jest --watch"
   },
   "dependencies": {
+    "@apollo/client": "^3.5.8",
+    "graphql": "^16.3.0",
     "react": "^17.0.2",
     "react-dom": "^17.0.2",
     "react-hot-loader": "^4.13.0",
