@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import MenuButton from "../../../mobile/buttons/MenuButton";
 import MoneyInput from "../../../mobile/form/MoneyInput";
 import OptionsInput from "../../../mobile/form/OptionsInput";
 import TextInput from "../../../mobile/form/TextInput";
@@ -68,7 +69,7 @@ export default () => {
     <FormPage title='Add Task' onSubmit={save}>
       <Stack>
         <div>
-          <div onClick={() => setExpanded(0)}>Task</div>
+          <MenuButton onClick={() => setExpanded(0)}>Task</MenuButton>
           {expanded === 0 && <Stack>
             <OptionsInput id='assetId' label='Asset' options={assets} onChange={onChange} value={assetId} />
             <TextInput id='name' label='Task' onChange={onChange} value={name} />
@@ -76,7 +77,7 @@ export default () => {
           </Stack>}
         </div>
         <div>
-          <div onClick={() => setExpanded(1)}>Schedule</div>
+          <MenuButton onClick={() => setExpanded(1)}>Schedule</MenuButton>
           {expanded === 1 && <Stack>
             <OptionsInput id='assetId' label='Asset' options={assets} onChange={onChange} value={assetId} />
             <TextInput id='name' label='Task' onChange={onChange} value={name} />
@@ -85,7 +86,7 @@ export default () => {
           }
         </div>
         <div>
-          <div onClick={() => setExpanded(2)}>Items</div>
+          <MenuButton onClick={() => setExpanded(2)}>Items</MenuButton>
           {expanded === 2 && <Stack>
             <OptionsInput id='assetId' label='Asset' options={assets} onChange={onChange} value={assetId} />
             <TextInput id='name' label='Task' onChange={onChange} value={name} />
@@ -94,8 +95,8 @@ export default () => {
           }
         </div>
         <div>
-          <div onClick={() => setExpanded(3)}>Documents</div>
-          {expanded === 4 && <Stack>
+          <MenuButton onClick={() => setExpanded(3)}>Documents</MenuButton>
+          {expanded === 3 && <Stack>
             <OptionsInput id='assetId' label='Asset' options={assets} onChange={onChange} value={assetId} />
             <TextInput id='name' label='Task' onChange={onChange} value={name} />
             <MoneyInput id='cost' label='Cost' onChange={onChange} value={cost} />
