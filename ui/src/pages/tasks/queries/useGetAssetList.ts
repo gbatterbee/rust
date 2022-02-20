@@ -9,7 +9,7 @@ query getAssetList{
   }
 }`;
 
-interface IdName {
+export interface IdName {
   id: number,
   name: string,
 }

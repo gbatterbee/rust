@@ -12,7 +12,6 @@ export default ({ onSubmit, title, children }:
   return (
     <Page title={title} tabs={TABS} >
       <FormPage onSubmit={onSubmit}>
-
         <Stack>
           <Stack dir={Direction.Horizontal}>
             <CancelLink to="/">Go Back</CancelLink>

@@ -1,55 +1,108 @@
-import React from "react";
+import React, { useState } from "react";
+import MoneyInput from "../../../mobile/form/MoneyInput";
+import OptionsInput from "../../../mobile/form/OptionsInput";
+import TextInput from "../../../mobile/form/TextInput";
 import Stack from "../../../mobile/layouts/Stack";
 import useAddTask from "../mutations/useAddTask";
 import useGetAssetList from "../queries/useGetAssetList";
 import { default as FormPage } from "./common/FormPage";
 
+const schema = [
+  { id: 'assetId', type: 'options', defaultValue: '' },
+  { id: 'name', type: 'string', defaultValue: '' },
+  { id: 'cost', type: 'money', defaultValue: 0 }
+];
+
+const useForm = (schema: any[]) => {
+  const fieldTypes = schema.reduce(
+    (acc: any, item: any) => {
+      const { id, type } = item;
+      acc[id] = type;
+      return acc;
+    }, {}
+  );
+
+  const initialState = schema.reduce(
+    (acc: any, item: any) => {
+      const { id, defaultValue } = item;
+      acc[id] = defaultValue;
+
+      return acc;
+    }, {}
+  );
+
+  const [state, setState] = useState(initialState);
+  const updateState = (id: number, value: string | number) => {
+    //validate first
+
+    const newState = { ...state };
+    newState[id] = value;
+    setState(newState);
+  }
+  return [state, updateState];
+}
+
 export default () => {
   const [addTask, { data: newTaskId, loading, error }] = useAddTask();
-
-  const save = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    console.log({ target: event.target })
-    const formData = new FormData(event.target as HTMLFormElement);
-    const { assetId, cost, name } = Object.fromEntries(formData);
-
-    addTask({ newTask: { assetId: Number(assetId), cost: Number(cost), name: name as string } });
-  };
+  const [{ assetId, cost, name }, updateState] = useForm(schema);
   const { data: { assets } } = useGetAssetList();
+  const [expanded, setExpanded] = useState(0);
 
   if (loading) return <>'Submitting...'</>;
   if (error) return <>`Submission error! ${error.message}`</>;
 
+  const save = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    console.log({ assetId, cost, name })
+    addTask({ newTask: { assetId: assetId, cost: cost, name: name } });
+  };
+
+
+
+  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    updateState(e.currentTarget.id, e.currentTarget.value)
+    console.log({ id: e.currentTarget.id, value: e.currentTarget.value })
+  }
+
   return (
     <FormPage title='Add Task' onSubmit={save}>
       <Stack>
-        <label htmlFor='assets'>Asset</label>
-        <select name='assetId'>
-          {assets.map(({ id, name }: { id: number, name: string }) => (
-            <option key={id} value={id}>{name}</option>
-          ))}
-        </select>
-        <label htmlFor='assets'>Task</label>
-        <input name='name' type='text' required />
-        <label htmlFor='assets'>Cost</label>
-        <input name='cost' type='number' required />
-        <label htmlFor='assets'>Documents</label>
-        <input name='file' type='file' multiple />
-        <label htmlFor='assets'>Notes</label>
-        <textarea name='notes' />
-      </Stack>
-    </FormPage>
+        <div>
+          <div onClick={() => setExpanded(0)}>Task</div>
+          {expanded === 0 && <Stack>
+            <OptionsInput id='assetId' label='Asset' options={assets} onChange={onChange} value={assetId} />
+            <TextInput id='name' label='Task' onChange={onChange} value={name} />
+            <MoneyInput id='cost' label='Cost' onChange={onChange} value={cost} />
+          </Stack>}
+        </div>
+        <div>
+          <div onClick={() => setExpanded(1)}>Schedule</div>
+          {expanded === 1 && <Stack>
+            <OptionsInput id='assetId' label='Asset' options={assets} onChange={onChange} value={assetId} />
+            <TextInput id='name' label='Task' onChange={onChange} value={name} />
+            <MoneyInput id='cost' label='Cost' onChange={onChange} value={cost} />
+          </Stack>
+          }
+        </div>
+        <div>
+          <div onClick={() => setExpanded(2)}>Items</div>
+          {expanded === 2 && <Stack>
+            <OptionsInput id='assetId' label='Asset' options={assets} onChange={onChange} value={assetId} />
+            <TextInput id='name' label='Task' onChange={onChange} value={name} />
+            <MoneyInput id='cost' label='Cost' onChange={onChange} value={cost} />
+          </Stack>
+          }
+        </div>
+        <div>
+          <div onClick={() => setExpanded(3)}>Documents</div>
+          {expanded === 4 && <Stack>
+            <OptionsInput id='assetId' label='Asset' options={assets} onChange={onChange} value={assetId} />
+            <TextInput id='name' label='Task' onChange={onChange} value={name} />
+            <MoneyInput id='cost' label='Cost' onChange={onChange} value={cost} />
+          </Stack>
+          }
+        </div>
+      </Stack >
+    </FormPage >
   )
 }
-
-    // const reader = new FileReader();
-    // reader.addEventListener("load", () => {
-    //   console.log(reader.result);
-    // }, false);
-
-    // debugger;
-    // if (dataObject['file']) {
-    //   reader.readAsText(dataObject['file'] as Blob);
-    // }
-
-    // alert(JSON.stringify(dataObject));
