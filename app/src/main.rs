@@ -3,6 +3,7 @@ use actix_web::{guard, web, App, HttpResponse, HttpServer, Result};
 use async_graphql::http::{playground_source, GraphQLPlaygroundConfig};
 use async_graphql::{EmptySubscription, Schema};
 use async_graphql_actix_web::{Request, Response};
+use graphql::repository::Repository;
 use sqlx::{Pool, Postgres};
 
 use graphql::{AssetSchema, MutationRoot, QueryRoot};
@@ -25,12 +26,14 @@ async fn main() -> Result<(), std::io::Error> {
         .await
         .unwrap();
 
+    let repo = Repository::new(postgres_pool);
+
     let schema = Schema::build(
         QueryRoot::default(),
         MutationRoot::default(),
         EmptySubscription,
     )
-    .data(postgres_pool)
+    .data(repo)
     .finish();
 
     HttpServer::new(move || {

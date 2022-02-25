@@ -1,7 +1,6 @@
-use crate::pool;
+use crate::repo;
 use async_graphql::*;
-use sqlx::FromRow;
-#[derive(SimpleObject, FromRow)]
+#[derive(SimpleObject)]
 #[graphql(complex)]
 pub struct Task {
     pub id: i32,
@@ -9,7 +8,7 @@ pub struct Task {
     pub cost: Option<f32>,
 }
 
-#[derive(SimpleObject, FromRow)]
+#[derive(SimpleObject)]
 pub struct TaskItem {
     pub id: i32,
     pub name: String,
@@ -19,14 +18,16 @@ pub struct TaskItem {
 #[ComplexObject]
 impl Task {
     async fn task_items(&self, ctx: &Context<'_>) -> Result<Vec<TaskItem>> {
-        let task_items = sqlx::query_as::<_, TaskItem>(
-            "SELECT id, name, cost from task_items where task_id = $1;",
-        )
-        .bind(&self.id)
-        .fetch_all(pool(ctx))
-        .await
-        .unwrap();
-
-        Ok(task_items)
+        Ok(repo(ctx)
+            .tasks()
+            .task_items(self.id)
+            .await
+            .iter()
+            .map(|ti| TaskItem {
+                id: ti.id,
+                name: ti.name.to_string(),
+                cost: ti.cost,
+            })
+            .collect())
     }
 }

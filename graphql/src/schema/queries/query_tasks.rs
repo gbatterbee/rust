@@ -1,4 +1,4 @@
-use crate::pool;
+use crate::repo;
 use crate::schema::types::tasks::*;
 use async_graphql::*;
 
@@ -8,22 +8,25 @@ pub struct QueryTasks;
 #[Object]
 impl QueryTasks {
     async fn task(&self, ctx: &Context<'_>, id: i32) -> Result<Task> {
-        let task =
-            sqlx::query_as::<_, Task>("SELECT id, completed_on, cost from tasks where id = $1;")
-                .bind(id)
-                .fetch_one(pool(ctx))
-                .await
-                .unwrap();
-
-        Ok(task)
+        let task = repo(ctx).tasks().find(id).await;
+        Ok(Task {
+            id: task.id,
+            completed_on: task.completed_on,
+            cost: task.cost,
+        })
     }
 
-    async fn tasks(&self, ctx: &Context<'_>) -> Result<Vec<Task>> {
-        let tasks = sqlx::query_as::<_, Task>("SELECT id, completed_on, cost from tasks")
-            .fetch_all(pool(ctx))
+    async fn tasks(&self, ctx: &Context<'_>, asset_id: i32) -> Result<Vec<Task>> {
+        Ok(repo(ctx)
+            .tasks()
+            .all(asset_id)
             .await
-            .unwrap();
-
-        Ok(tasks)
+            .iter()
+            .map(|task| Task {
+                id: task.id,
+                completed_on: task.completed_on.to_string(),
+                cost: task.cost,
+            })
+            .collect())
     }
 }
