@@ -27,4 +27,12 @@ impl<'a> AssetsRepo<'a> {
             .await
             .unwrap()
     }
+
+    pub async fn add_asset(&self, asset_name: &str) -> i32 {
+        sqlx::query_scalar::<_, i32>("insert into assets (name) values($1) RETURNING id;")
+            .bind(asset_name)
+            .fetch_one(self.pool)
+            .await
+            .unwrap()
+    }
 }
