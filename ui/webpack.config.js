@@ -7,6 +7,9 @@ module.exports = {
     "./src/index.tsx",
   ],
   mode: "production",
+  performance: {
+    hints: false
+  },
   optimization: {
     minimizer: [
       new UglifyJsPlugin({
