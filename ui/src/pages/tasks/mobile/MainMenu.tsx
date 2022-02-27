@@ -2,7 +2,7 @@ import React from "react";
 import MenuNavigation from "../../../mobile/buttons/MenuNavigation";
 import Stack from "../../../mobile/layouts/Stack";
 
-export default () => {
+const MainMenu = () => {
   return (
     <Stack>
       <MenuNavigation to="/todo">To do</MenuNavigation>
@@ -10,3 +10,4 @@ export default () => {
     </Stack >
   )
 }
+export default MainMenu;

@@ -8,10 +8,12 @@ const MENU_BUTTON =
   border: 0,
 };
 
-export default ({ onClick, children }: { children: React.ReactNode, onClick: React.MouseEventHandler<HTMLButtonElement> }) => {
+const MenuButton = ({ onClick, children }: { children: React.ReactNode, onClick: React.MouseEventHandler<HTMLButtonElement> }) => {
   return (
     <button type='button' style={MENU_BUTTON} onClick={onClick}>
       {children}
     </button>
   )
 }
+
+export default MenuButton;

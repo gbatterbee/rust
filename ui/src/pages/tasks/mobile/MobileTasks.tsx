@@ -8,7 +8,7 @@ import History from "./History";
 import MainMenu from "./MainMenu";
 import Pending from "./Pending";
 
-export default () => {
+const MobileTasks = () => {
   return (
     <Routes>
       <Route path="/" element={<BaseMenuPage title='Tasks' element={<MainMenu />} />} />
@@ -19,3 +19,4 @@ export default () => {
     </Routes>
   )
 }
+export default MobileTasks;

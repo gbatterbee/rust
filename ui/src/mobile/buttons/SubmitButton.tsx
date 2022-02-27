@@ -8,10 +8,12 @@ const MENU_NAVIGATION =
   border: 0,
 };
 
-export default ({ children }: { children: React.ReactNode }) => {
+const SubmitButton = ({ children }: { children: React.ReactNode }) => {
   return (
     <button type='submit' style={MENU_NAVIGATION}>
       {children}
     </button>
   )
 }
+
+export default SubmitButton;

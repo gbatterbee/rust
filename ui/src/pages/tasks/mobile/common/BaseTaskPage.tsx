@@ -6,7 +6,7 @@ import Stack, { Direction } from "../../../../mobile/layouts/Stack";
 
 const TABS = ['assets', 'tasks', 'docs'];
 
-export default ({ title, element }: { title: string, element: JSX.Element }) => {
+const BaseTaskPage = ({ title, element }: { title: string, element: JSX.Element }) => {
   return (
     <Page title={title} tabs={TABS} >
       <Stack>
@@ -19,3 +19,4 @@ export default ({ title, element }: { title: string, element: JSX.Element }) => 
     </Page >
   );
 }
+export default BaseTaskPage;

@@ -1,10 +1,12 @@
 import React from "react";
 import Stack from "../../../mobile/layouts/Stack";
 
-export default () => {
+const History = () => {
   return (
     <Stack>
 
     </Stack>
   )
 }
+
+export default History;

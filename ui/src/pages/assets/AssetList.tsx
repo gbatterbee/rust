@@ -10,7 +10,7 @@ query getAssets{
 }
 `;
 
-export default () => {
+const AssetList = () => {
   const { loading, error, data } = useQuery(QUERY_ASSETS);
   console.log({ error });
 
@@ -28,3 +28,4 @@ export default () => {
     </div>
   ));
 }
+export default AssetList;

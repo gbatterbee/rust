@@ -13,9 +13,9 @@ const taskSchema = [
 ];
 
 const scheduleSchema = [
-  { id: 'interval', type: 'options', defaultValue: '' },
+  { id: 'interval', type: 'options', defaultValue: 0 },
   { id: 'frequency', type: 'money', defaultValue: 1 },
-  { id: 'startDate', type: 'string', defaultValue: '' }
+  { id: 'startDate', type: 'date', defaultValue: new Date() }
 ];
 
 const useForm = (schema: any[]) => {
@@ -48,13 +48,13 @@ const useForm = (schema: any[]) => {
   return [state, updateState];
 }
 
-export default () => {
+const AddTask = () => {
   const [taskFormState, updateTaskState] = useForm(taskSchema);
   const updateTaskFormState = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     updateTaskState(e.currentTarget.id, e.currentTarget.value)
   }
 
-  const [scheduleFormState, updateScheduleState] = useForm(taskSchema);
+  const [scheduleFormState, updateScheduleState] = useForm(scheduleSchema);
   const updateScheduleFormState = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     updateScheduleState(e.currentTarget.id, e.currentTarget.value)
     console.log({ id: e.currentTarget.id, value: e.currentTarget.value })
@@ -86,4 +86,4 @@ export default () => {
     </FormPage >
   )
 }
-0.003
+export default AddTask;

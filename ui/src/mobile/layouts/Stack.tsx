@@ -4,7 +4,7 @@ export enum Direction {
   Vertical = 1,
   Horizontal = 2,
 }
-export default ({ dir = Direction.Vertical, children }: { dir?: Direction, children: JSX.Element | JSX.Element[] }) => {
+const Stack = ({ dir = Direction.Vertical, children }: { dir?: Direction, children: JSX.Element | JSX.Element[] }) => {
   const className = dir === Direction.Vertical ? 'stack--vertical' : 'stack--horizontal';
   return (
     <div className={className}>
@@ -12,3 +12,5 @@ export default ({ dir = Direction.Vertical, children }: { dir?: Direction, child
     </div>
   )
 }
+
+export default Stack;

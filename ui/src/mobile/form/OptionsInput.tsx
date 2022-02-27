@@ -1,7 +1,7 @@
 import React from "react";
 import { IdName } from "../../pages/tasks/queries/useGetAssetList";
 
-export default ({ id, label, options, value, onChange }:
+const OptionsInput = ({ id, label, options, value, onChange }:
   { id: string, label: string, options: IdName[], value?: number, onChange: React.ChangeEventHandler<HTMLSelectElement> }) =>
 (<>
   <label htmlFor={id}>{label}</label>
@@ -11,3 +11,4 @@ export default ({ id, label, options, value, onChange }:
     ))}
   </select>
 </>);
+export default OptionsInput

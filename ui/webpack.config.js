@@ -6,20 +6,20 @@ module.exports = {
   entry: [
     "./src/index.tsx",
   ],
-  mode: "production",
+  mode: "development",
   performance: {
     hints: false
   },
   optimization: {
-    minimizer: [
-      new UglifyJsPlugin({
-        uglifyOptions: {
-          output: {
-            comments: false,
-          },
-        },
-      }),
-    ],
+    // minimizer: [
+    //   new UglifyJsPlugin({
+    //     uglifyOptions: {
+    //       output: {
+    //         comments: false,
+    //       },
+    //     },
+    //   }),
+    // ],
   },
   output: {
     path: path.resolve(__dirname, "dist"),

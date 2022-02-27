@@ -3,7 +3,7 @@ import TabNavigation from "../buttons/TabNavigation";
 import "./page.scss";
 import Stack, { Direction } from "./Stack";
 
-export default ({ title, tabs, children }: { title: string, tabs: string[], children: JSX.Element | JSX.Element[] }) => {
+const Page = ({ title, tabs, children }: { title: string, tabs: string[], children: JSX.Element | JSX.Element[] }) => {
   return (
     <Stack>
       <header className='page--header'>{title}</header>
@@ -18,3 +18,4 @@ export default ({ title, tabs, children }: { title: string, tabs: string[], chil
     </Stack>
   )
 }
+export default Page;

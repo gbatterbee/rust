@@ -1,17 +1,17 @@
 import React from "react";
 import CancelLink from "../../../../mobile/buttons/CancelLink";
 import SubmitButton from "../../../../mobile/buttons/SubmitButton";
-import FormPage from "../../../../mobile/layouts/FormPage";
+import FormPageLayout from "../../../../mobile/layouts/FormPageLayout";
 import Page from "../../../../mobile/layouts/Page";
 import Stack, { Direction } from "../../../../mobile/layouts/Stack";
 
 const TABS = ['assets', 'tasks', 'docs'];
 
-export default ({ onSubmit, title, children }:
+const TaskForm = ({ onSubmit, title, children }:
   { onSubmit: (e: React.FormEvent<HTMLFormElement>) => void, title: string, children: JSX.Element }) => {
   return (
     <Page title={title} tabs={TABS} >
-      <FormPage onSubmit={onSubmit}>
+      <FormPageLayout onSubmit={onSubmit}>
         <Stack>
           <Stack dir={Direction.Horizontal}>
             <CancelLink to="/">Go Back</CancelLink>
@@ -19,8 +19,10 @@ export default ({ onSubmit, title, children }:
           </Stack>
           {children}
         </Stack>
-      </FormPage>
+      </FormPageLayout>
     </Page >
 
   );
 }
+
+export default TaskForm;

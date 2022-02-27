@@ -1,6 +1,6 @@
 import React from "react";
 import DateInput from "../../../../mobile/form/DateInput";
-import MoneyInput from "../../../../mobile/form/MoneyInput";
+import NumberInput from "../../../../mobile/form/NumberInput";
 import OptionsInput from "../../../../mobile/form/OptionsInput";
 import Stack from "../../../../mobile/layouts/Stack";
 
@@ -9,14 +9,16 @@ export interface TaskFormParams {
   onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void,
 }
 
-const intervals = [{ id: -1, name: 'once' }, { id: 0, name: 'weekly' }, { id: 1, name: 'monthly' }, { id: 1, name: 'annually' }];
-export default ({ formState, onChange, }: TaskFormParams) => {
+const intervals = [{ id: 0, name: 'once' }, { id: 1, name: 'weekly' }, { id: 2, name: 'monthly' }, { id: 3, name: 'annually' }];
+const ScheduleForm = ({ formState, onChange, }: TaskFormParams) => {
   const { interval, frequency, startDate } = formState;
   return (
     <Stack>
+      <NumberInput id='frequency' label='Frequency' onChange={onChange} value={frequency} />
       <OptionsInput id='interval' label='Interval' options={intervals} onChange={onChange} value={interval} />
-      <MoneyInput id='frequency' label='Frequency' onChange={onChange} value={frequency} />
       <DateInput id='startDate' label='On a specific date' onChange={onChange} value={startDate} />
     </Stack>
   );
 }
+
+export default ScheduleForm;

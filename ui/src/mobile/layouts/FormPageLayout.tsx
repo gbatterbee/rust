@@ -1,6 +1,6 @@
 import React from "react";
 
-export default ({ onSubmit, children }:
+const FormPageLayout = ({ onSubmit, children }:
   { onSubmit: (e: React.FormEvent<HTMLFormElement>) => void, children: JSX.Element }) => {
   return (
     <form onSubmit={onSubmit}>
@@ -9,3 +9,4 @@ export default ({ onSubmit, children }:
 
   );
 }
+export default FormPageLayout;

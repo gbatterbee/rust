@@ -1,9 +1,10 @@
 import React from "react";
 import Stack from "../../../mobile/layouts/Stack";
 
-export default () => {
+const Pending = () => {
   return (
     <Stack>
     </Stack>
   )
 }
+export default Pending;
