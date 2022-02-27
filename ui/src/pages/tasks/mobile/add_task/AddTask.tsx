@@ -15,7 +15,7 @@ const taskSchema = [
 const scheduleSchema = [
   { id: 'interval', type: 'options', defaultValue: 0 },
   { id: 'frequency', type: 'money', defaultValue: 1 },
-  { id: 'startDate', type: 'date', defaultValue: new Date() }
+  { id: 'startDate', type: 'date', defaultValue: (new Date()).toISOString().substring(0, 10) }
 ];
 
 const useForm = (schema: any[]) => {
