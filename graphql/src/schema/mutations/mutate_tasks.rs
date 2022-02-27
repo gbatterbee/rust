@@ -1,4 +1,4 @@
-use crate::pool;
+use crate::{pool, repo};
 use async_graphql::*;
 
 #[derive(Default)]
@@ -20,16 +20,9 @@ pub struct NewTaskItem {
 #[Object]
 impl MutateTasks {
     async fn task_add(&self, ctx: &Context<'_>, new_task: NewTask) -> Result<i32> {
-        let id = sqlx::query_scalar::<_, i32>(
-            "insert into tasks (asset_id, name, cost) values($1, $2, $3) RETURNING id;",
-        )
-        .bind(new_task.asset_id)
-        .bind(new_task.name)
-        .bind(new_task.cost)
-        .fetch_one(pool(ctx))
-        .await
-        .unwrap();
-
-        Ok(id)
+        let tasks_repo = repo(ctx).tasks();
+        Ok(tasks_repo
+            .add_task(new_task.asset_id, &new_task.name, new_task.cost)
+            .await)
     }
 }
