@@ -1,7 +1,7 @@
 import React from "react";
 import { Route, Routes } from "react-router-dom";
 import "../../../styles/mobile/mobile.scss";
-import AddTask from "./AddTask";
+import AddTask from "./add_task/AddTask";
 import BaseMenuPage from "./common/BaseMenuPage";
 import BaseTaskPage from "./common/BaseTaskPage";
 import History from "./History";
