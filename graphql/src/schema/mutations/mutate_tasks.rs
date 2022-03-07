@@ -1,4 +1,4 @@
-use crate::{pool, repo};
+use crate::{repo};
 use async_graphql::*;
 
 #[derive(Default)]

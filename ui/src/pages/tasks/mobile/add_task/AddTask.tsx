@@ -40,7 +40,6 @@ const useForm = (schema: any[]) => {
   const [state, setState] = useState(initialState);
   const updateState = (id: number, value: string | number) => {
     //validate first
-
     const newState = { ...state };
     newState[id] = value;
     setState(newState);
@@ -63,7 +62,7 @@ const AddTask = () => {
   const [addTask, { data: newTaskId, loading: saving, error }] = useAddTask();
   const save = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    // addTask({ newTask: { assetId: assetId, cost: cost, name: name } });
+    addTask({ newTask: { ...taskFormState, ...scheduleFormState } });
   };
 
   if (saving) return <>'Submitting...'</>;
